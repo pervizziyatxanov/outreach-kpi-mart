@@ -1,5 +1,7 @@
 # How did five outreach campaigns use their budgets?
 
+https://github.com/user-attachments/assets/2f4d60dc-9d01-4534-836f-9f1bd80d4f30
+
 **Synthetic data** · January–June 2026 · Five campaigns, four channels and 1,366 exported rows. [Source generator](make_data.py)
 
 Spending stayed within the combined 3,900 AZN budget, yet **Electrical safety at home exceeded its own budget by 57.28 AZN**. The first question for the campaign manager is whether that overrun was approved. Portfolio totals alone would hide it.
