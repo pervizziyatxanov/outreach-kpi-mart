@@ -1,0 +1,25 @@
+Sent = SUM ( ChannelDaily[sent] )
+Delivered = SUM ( ChannelDaily[delivered] )
+Opened = SUM ( ChannelDaily[opened] )
+Clicked = SUM ( ChannelDaily[clicked] )
+Leads = SUM ( ChannelDaily[leads] )
+Spend = SUM ( ChannelDaily[spend_azn] )
+
+Delivery Rate = DIVIDE ( [Delivered], [Sent] )
+Open Rate = DIVIDE ( [Opened], [Delivered] )
+Click Rate = DIVIDE ( [Clicked], [Opened] )
+Lead Rate = DIVIDE ( [Leads], [Clicked] )
+Cost per Lead = DIVIDE ( [Spend], [Leads] )
+
+Budget = SUM ( Campaign[budget_azn] )
+Budget Used = DIVIDE ( [Spend], [Budget] )
+Remaining Budget = [Budget] - [Spend]
+Spend Share = DIVIDE ( [Spend], CALCULATE ( [Spend], REMOVEFILTERS ( ChannelDaily[channel] ) ) )
+Lead Share = DIVIDE ( [Leads], CALCULATE ( [Leads], REMOVEFILTERS ( ChannelDaily[channel] ) ) )
+
+Leads Previous Month = CALCULATE ( [Leads], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+Leads Change = IF ( NOT ISBLANK ( [Leads Previous Month] ), [Leads] - [Leads Previous Month] )
+Leads MoM = DIVIDE ( [Leads Change], [Leads Previous Month] )
+Spend Running = CALCULATE ( [Spend], DATESYTD ( 'Calendar'[Date] ) )
+
+Rejected Count = COUNTROWS ( RejectedLoads )
